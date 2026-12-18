@@ -12,6 +12,8 @@ while you play: there is no CPU interpreter, and no emulation of the console's g
 > **You need your own, legally obtained copy of the game.** This repository and the program made from it contain no game
 > data, no graphics, no music and no game code. Neither works without your copy. Please do not ask for one here.
 
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/4c66c5ae-cb5d-408a-bb04-a70846663617" />
+
 ## What it is
 
 - **A native port.** At the first start the program reads your cartridge file, checks that it is the right game, writes the
