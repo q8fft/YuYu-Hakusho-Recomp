@@ -79,7 +79,7 @@ Translated, patched or otherwise changed files are refused.
 ## Quick start for players
 
 
-1. Download **YuYu-Hakusho-1.3.zip** from [Releases](../../releases) and extract the whole of it, for example to the desktop.
+1. Download **YuYu-Hakusho-1.3.zip** from [Releases](https://github.com/q8fft/YuYu-Hakusho-Recomp/releases/latest) and extract the whole of it, for example to the desktop.
 2. Open **YuYu-Hakusho.exe** and choose your own copy of the game, once.
    The game is made ready from it on this computer; this takes one to three minutes.
 3. Play. To make content, open **Studio.exe** (the same program under another name): the studio opens in your browser.

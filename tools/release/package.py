@@ -100,11 +100,15 @@ def sdl_version():
     return ".".join(m.group(1) for m in v) if all(v) else "?"
 
 
-def source_named():
-    """the package README names the source's address in both halves: a "Source:" line and an Arabic "المصدر:" line, neither empty
-    nor still the placeholder"""
+def addresses():
+    """what the package README's "Source:" line and its Arabic "المصدر:" line say"""
     lines = [l.strip() for l in read("tools/release/package/README.txt").decode("utf-8-sig").splitlines()]
-    named = [l.split(":", 1)[1].strip() for l in lines if l.startswith(("Source:", "المصدر:"))]
+    return [l.split(":", 1)[1].strip() for l in lines if l.startswith(("Source:", "المصدر:"))]
+
+
+def source_named():
+    """the package README names the source's address in both halves, neither empty nor still the placeholder"""
+    named = addresses()
     return len(named) == 2 and all(n and PLACEHOLDER.decode() not in n for n in named)
 
 
@@ -311,6 +315,7 @@ def scan(a):
                        *os.environ.get("YYH_SCAN_NAMES", "").split(";")} if len(w.strip()) > 3]
     cmd = [sys.executable, SCAN, OUT, "--rom", ROM]
     for w in who: cmd += ["--name", w]
+    for t in set(addresses()) if source_named() else (): cmd += ["--allow", t]   # the source's address is public, though it may name the builder's account
     for s in ("clang.exe", "clang-notice.txt", "llvm.txt", "libwinpthread-1.dll", "python.exe", "python313.dll", "vcruntime140.dll", "python313.zip"): cmd += ["--skip", s]   # made by others, long before
     r = subprocess.run(cmd + (["--control"] if getattr(a, "control", False) else []), capture_output=True, text=True)
     print(r.stdout.strip()[-1500:])

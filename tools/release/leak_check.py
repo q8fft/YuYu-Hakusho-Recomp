@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """leak_check.py - nothing of the player's cartridge and none of the given words in a folder that is to be given away.
 
-    leak_check.py FOLDER... --rom CARTRIDGE [--name WORD]... [--skip FILENAME]... [--min N] [--control]
+    leak_check.py FOLDER... --rom CARTRIDGE [--name WORD]... [--allow TEXT]... [--skip FILENAME]... [--min N] [--control]
 
 Every file under each FOLDER (and what is packed inside it: the pictures of a PNG, the members of a zip, a gzip) is searched
   - for a run of at least N bytes (default 39) that stands somewhere in the cartridge: the cartridge is indexed in 32-byte pieces
     at every 8th place, so every common run of 39 bytes or more is found; pieces with fewer than 8 different byte values (fills,
     blank space) are not indexed, as they stand in any file;
-  - for each WORD (case does not count), as UTF-8 and as UTF-16.
+  - for each WORD (case does not count), as UTF-8 and as UTF-16. --allow TEXT: a text meant to be public (the source's
+    address, which names its owner's account) is left out of that search wherever it stands whole; the word is found elsewhere.
 --skip leaves out files of that name (others' programs, made long before). Nothing found is printed but where: file, place, length,
 the cartridge's offset. --control: a piece of the cartridge and each word are planted in a file of their own beside the folders;
 they must be found, so the check fails (exit 1); if they are not, exit 2.
@@ -61,8 +62,12 @@ def runs(data, rom, pieces, least):
     return found
 
 
-def words(data, names):
+def words(data, names, allow=()):
     low, out = data.lower(), []
+    for t in allow:
+        for code in ("utf-8", "utf-16-le"):
+            e = t.lower().encode(code)
+            low = low.replace(e, b"\0" * len(e))
     for w in names:
         for code in ("utf-8", "utf-16-le"):
             at = low.find(w.lower().encode(code))
@@ -70,7 +75,7 @@ def words(data, names):
     return out
 
 
-def scan(folders, rom, names, skip, least):
+def scan(folders, rom, names, skip, least, allow=()):
     pieces, hits, files = index(rom), [], 0
     for top in folders:
         walk = os.walk(top) if os.path.isdir(top) else [(os.path.dirname(top), [], [os.path.basename(top)])]   # a file is scanned as itself
@@ -86,7 +91,7 @@ def scan(folders, rom, names, skip, least):
                     if label.startswith("unreadable"): hits.append(where); continue
                     for a, n, at in runs(b, rom, pieces, least):
                         hits.append("%s: %d bytes of the cartridge at %#x (its offset %#x)" % (where, n, a, at))
-                    for w, code, at in words(b, names):
+                    for w, code, at in words(b, names, allow):
                         hits.append("%s: the word %r (%s) at %#x" % (where, w, code, at))
     return hits, files
 
@@ -97,6 +102,7 @@ def main():
     ap.add_argument("--rom", required=True)
     ap.add_argument("--name", action="append", default=[])
     ap.add_argument("--skip", action="append", default=[])
+    ap.add_argument("--allow", action="append", default=[])
     ap.add_argument("--min", type=int, default=K + STEP - 1)
     ap.add_argument("--control", action="store_true")
     a = ap.parse_args()
@@ -113,7 +119,7 @@ def main():
                                                               "\n".join(names or ["planted-word"]).encode("utf-16-le"))
             names = names or ["planted-word"]
             folders.append(plant)
-        hits, files = scan(folders, rom, names, set(a.skip), a.min)
+        hits, files = scan(folders, rom, names, set(a.skip), a.min, [t for t in a.allow if t.strip()])
         for h in hits[:200]: print("FOUND", h)
         if len(hits) > 200: print("... %d more" % (len(hits) - 200))
         print("leak_check: %d files, %d found" % (files, len(hits)))

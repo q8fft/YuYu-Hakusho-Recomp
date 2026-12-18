@@ -21,7 +21,7 @@ yourself hand to an AI agent in the studio (optional; it asks first and says whe
 Do not pass on the folder "game". What you make in the studio (folder "packs") is yours to share.
 
 The folder "make" turns your copy into the running game. Licences of everything inside: licenses/
-Source: <repository address, filled in when published>
+Source: https://github.com/q8fft/YuYu-Hakusho-Recomp
 
 
 يويو هاكشو: المحرك والاستوديو 1.3
@@ -40,4 +40,4 @@ Source: <repository address, filled in when published>
 الدليل بالعربية والإنجليزية: studio/guide.html (وفي الاستوديو: الزر «؟»)
 لا يحوي هذا المجلد شيئًا من اللعبة الأصلية. ملفك يبقى في المجلد game على جهازك، فلا تشاركه.
 ولا يُرسل شيء إلى أي مكان، إلا صورًا تعطيها بنفسك لوكيل ذكاء اصطناعي في الاستوديو (اختياري، ويخبرك قبل الإرسال).
-المصدر: <repository address, filled in when published>
+المصدر: https://github.com/q8fft/YuYu-Hakusho-Recomp

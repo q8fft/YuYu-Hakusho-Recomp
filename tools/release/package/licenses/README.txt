@@ -10,9 +10,10 @@ What is in this folder, and under which terms
                                  Two tables of the sound chip are hardware constants as published in LakeSnes (MIT, lakesnes.txt).
   studio, docs, make/tools, make/engine, make/port
                                  the project's own: PolyForm Noncommercial 1.0.0 (LICENSE.txt). The example pack "demo": CC0 1.0
-  make/clang.exe                 LLVM, Apache License 2.0 with LLVM Exceptions, and what it is built with (llvm.txt; zstd.txt;
-                                 the mingw-w64 run-time, mingw-w64-runtime.txt); clang-notice.txt, when present, is the notice
-                                 that came with this build of clang (Android NDK's build lists every part in it)
+  make/clang.exe                 LLVM's clang, Apache License 2.0 with LLVM Exceptions (llvm.txt). The release zip packs LLVM's
+                                 official build for Windows, which has zstd (BSD, zstd.txt) and zlib (zlib.txt) built in.
+                                 Other builds may hold more: clang-notice.txt, when present, is the notice that came with the
+                                 build packed (Android NDK's build lists every part in it, and uses the mingw-w64 run-time)
   make/libwinpthread-1.dll       winpthreads of mingw-w64, needed by some builds of clang.exe (MIT and BSD, winpthreads.txt);
                                  present only when this clang needs it
   make/python                    Python 3.13, PSF License Agreement (python.txt) and what it incorporates
