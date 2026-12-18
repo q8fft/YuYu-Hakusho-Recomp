@@ -1,0 +1,17 @@
+snes_spc's SPC_DSP, by Shay Green (blargg)
+
+engine/audio/aud_mix.c, the program's sound mixer (BRR decoding, Gaussian interpolation, envelopes, noise, echo), follows
+SPC_DSP.cpp of snes_spc 0.9.0 (http://www.slack.net/~ant/). That one file is under the GNU Lesser General Public License,
+version 2.1 or (at your option) any later version (lgpl-2.1.txt); the rest of the program is not.
+The program links the mixer statically. Its complete source is public, with the means to build it, so a changed mixer can
+be linked into the program again (LGPL 2.1, section 6).
+
+The notice of the original module:
+
+  Copyright (C) 2007 Shay Green. This module is free software; you can redistribute it and/or modify it under the terms of
+  the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or
+  (at your option) any later version. This module is distributed in the hope that it will be useful, but WITHOUT ANY
+  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser
+  General Public License for more details. You should have received a copy of the GNU Lesser General Public License along
+  with this module; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+  02110-1301 USA

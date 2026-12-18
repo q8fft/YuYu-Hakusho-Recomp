@@ -1,0 +1,7 @@
+# Line ends: text files are kept with LF; files that are not text are left as they are.
+* text=auto eol=lf
+*.png binary
+*.wav binary
+
+# The release package's README.txt is for Windows players and keeps its CRLF, byte for byte.
+tools/release/package/README.txt -text

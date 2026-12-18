@@ -1,0 +1,16 @@
+# ROM identity for Yu Yu Hakusho: the cartridge this source is made for (hashes and size only, never its bytes).
+#
+# Read by engine/CMakeLists.txt, which writes it into a header the program checks the player's file with.
+# Format is `key = value`, one per line; `#` starts a comment. Values may be quoted.
+
+display_name    = Yu Yu Hakusho
+rom_file        = yyh.smc
+# Every digest of the bare image (copier header stripped). The program checks sha256 and the size.
+expected_crc32  = ec96d517
+expected_md5    = 7c1b4a78dca0a2cd3acd23b419213601
+expected_sha1   = 629090e5f085848548dd085de79952249e1fcaec
+expected_sha256 = 3dd2b90f12cbdc57c8ad82f075a2afde9f5c98ab0dc212d7e2101b605968f311
+rom_size        = 2097152
+mapping         = lorom
+region          = JPN
+game_id         = yuyuhakusho-jpn

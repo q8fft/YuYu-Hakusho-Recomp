@@ -1,0 +1,25 @@
+# duel_com_loss: free battle, duel 1P vs COM (Yusuke vs Yusuke), 1P gives no command: COM wins (result ~11100).
+# written by a development tool from a recipe; do not edit by hand.
+#! frames: 11600
+1000 START
+1004 -
+1300 START
+1304 -
+1620 RIGHT
+1624 -
+1700 A
+1704 -
+1900 DOWN
+1904 -
+1940 A
+1944 -
+2200 A
+2204 -
+2400 A
+2404 -
+2600 A
+2604 -
+2800 A
+2804 -
+3200 A
+3204 -

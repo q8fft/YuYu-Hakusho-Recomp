@@ -1,0 +1,47 @@
+/* tables.def - the game's tables with one row per fighter. The generator (tools/lift816/native.py) writes every read of
+ * one of them as a read at game_table[TAB_NAME]; with content the engine points it at a copy in content memory that goes
+ * on past the original rows, so a new fighter has rows of its own under its own number (engine/content/space.c).
+ * TAB(name, address, bytes per row, original rows, key): key BASE: fighter numbers; VAR: variant numbers; LIST: rows
+ * the engine fills by itself. Addresses and sizes only, no game data. */
+TAB(PALETTE,        0x81858C,  3, 20, BASE)   /* long pointer: the fighter's 16 colours */
+TAB(BODY_LISTS,     0x818787,  2, 20, BASE)   /* bank 81: its 8 long pointers to the stance streams */
+TAB(BODY_FRAMES,    0x88C1FC,  2, 20, BASE)   /* bank 88: its 10 stance frames */
+TAB(MOVE_SCENES,    0x819DAF,  3, 21, BASE)   /* long pointer: its list of move scenes */
+TAB(POSE_0,         0x81A4CC,  3, 20, BASE)   /* long pointers: the pose sheets the scenes ask for by kind */
+TAB(POSE_1,         0x81A525,  3, 20, BASE)
+TAB(POSE_2,         0x81A57E,  3, 20, BASE)
+TAB(POSE_3,         0x81A5D7,  3, 20, BASE)
+TAB(POSE_4,         0x81A6D8,  3, 20, BASE)
+TAB(POSE_5,         0x81A731,  3, 20, BASE)
+TAB(POSE_DOWN,      0x81A7B2, 12, 20, BASE)   /* four: one per down command */
+TAB(POSE_6,         0x81A8BF,  3, 20, BASE)
+TAB(POSE_7,         0x81A918,  3, 20, BASE)
+TAB(POSE_8,         0x81A971,  3, 20, BASE)
+TAB(POSE_9,         0x81A9CA,  3, 20, BASE)
+TAB(POSE_10,        0x81AA1C,  3, 20, BASE)
+TAB(DOWN_PALETTE,   0x81AFB6,  8, 20, BASE)
+TAB(DOWN_EFFECT,    0x82BFA0, 16, 20, BASE)
+TAB(HIT_SCENES,     0x81C297, 24, 20, BASE)   /* long pointers: how the other one takes each down command */
+TAB(SOUND_A,        0x80ADEC,  3, 20, BASE)
+TAB(SOUND_A1,       0x80AE28,  3, 20, BASE)
+TAB(SOUND_A2,       0x80AE64,  3, 20, BASE)
+TAB(SOUND_B,        0x80AEF3,  3, 21, BASE)
+TAB(SOUND_B1,       0x80AF32,  3, 21, BASE)
+TAB(SOUND_B2,       0x80AF71,  3, 21, BASE)
+TAB(VS_NAME,        0x8BBC89,  2, 20, BASE)
+TAB(LADDER_PALETTE, 0x80DC31,  3, 22, BASE)
+TAB(LADDER_FACE,    0x80DD4A,  3, 22, BASE)
+TAB(LADDER_SPRITE,  0x80DEB2,  3, 22, BASE)
+TAB(LADDER_NAME,    0x80E09F,  2, 22, BASE)
+TAB(VS_PORTRAIT,    0x8BB919,  2, 28, VAR)
+TAB(MOVE_BLOCK,     0x88F29E,  2, 28, VAR)
+TAB(STATS,          0x81A0E6,  2, 28, VAR)
+TAB(STATS_TEAM,     0x81A11E,  2, 28, VAR)
+TAB(COM_STORY,      0x88911C,  2, 28, VAR)
+TAB(COM_OTHER,      0x889154,  2, 28, VAR)
+TAB(COM_TEAM,       0x88918C,  2, 28, VAR)
+TAB(VARIANT_BASE,   0x8BBABA,  2,  8, LIST)   /* from variant 20 on: the fighter it belongs to */
+TAB(CELL_VARIANT,   0x8BBA86,  2, 18, LIST)   /* a cell's other fighter (the game's own switch) */
+TAB(CELL,           0x8BA5E5,  2, 32, LIST)   /* the select screen's cell records */
+TAB(SCENE_OPS,      0x81C475,  2, 75, LIST)   /* a move scene program's operations, two per number */
+TAB(EFFECTS,        0x81E26E,  2, 28, LIST)   /* what a landed move does besides its damage */

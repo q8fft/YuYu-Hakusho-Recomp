@@ -1,0 +1,45 @@
+{
+ "_about": "native.py: routines the engine does itself (routines), extra starting points of the program (starts, PC24:MX:DB), stores that name a picture setting by a number from the game's lists (setting_lists), and addresses the exploration meets in tables that are data or the middle of an instruction, never a routine (not_entries). Code addresses and engine names only.",
+ "routines": {
+  "80A498": {
+   "name": "snd_load",
+   "song": "song_from",
+   "in": [
+    "DB",
+    "Y"
+   ]
+  }
+ },
+ "starts": {
+  "resume": "808E08:00:80"
+ },
+ "setting_lists": [
+  "80933A",
+  "81D559"
+ ],
+ "not_entries": [
+  "8090A6",
+  "808F00",
+  "808F04",
+  "808F08",
+  "808F0C",
+  "808F10",
+  "808F14",
+  "808F18",
+  "808F1C",
+  "808F20",
+  "808F24",
+  "808F28",
+  "808F2C",
+  "808F30",
+  "808F34",
+  "808EF8",
+  "808EFC",
+  "8CA2A8",
+  "8CA2B0",
+  "8CE0E0",
+  "81F010",
+  "81A90C",
+  "81EFBE"
+ ]
+}

@@ -1,0 +1,13 @@
+# Your cartridge and everything made from it stay on your computer.
+/original/*
+!/original/README.txt
+*.smc
+*.sfc
+
+# Builds, packages and the game's logic written from your cartridge (tools/build_native.sh, tools/release/package.py)
+/build/
+/port/src/gen/
+
+# Python
+__pycache__/
+*.pyc

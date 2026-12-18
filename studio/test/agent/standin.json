@@ -1,0 +1,10 @@
+{
+  "id": "standin",
+  "name": "Stand-in",
+  "programs": ["python"],
+  "first": ["-X", "utf8", "{dir}/standin.py"],
+  "module": "standin.js",
+  "asks": {"version": ["--version"], "models": ["models"], "talk": {"args": ["talk"], "stdin": [{"id": 1}, {"id": 2}], "until": ["\"id\": 2"], "limit": 20}, "slow": {"args": ["run", "--model", "hang"], "limit": 2}},
+  "never": ["--dangerously*"],
+  "env": {"STANDIN_SAYS": "مرحبا %USERNAME%", "YYH_WORK_DIR": null}
+}

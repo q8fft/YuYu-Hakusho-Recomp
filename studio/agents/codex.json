@@ -1,0 +1,26 @@
+{
+  "id": "codex",
+  "name": "Codex CLI",
+  "provider": "OpenAI",
+  "programs": ["codex", "%APPDATA%/npm/codex.cmd"],
+  "module": "codex.js",
+  "asks": {
+    "version": ["--version"],
+    "state": {
+      "args": ["app-server"],
+      "stdin": [
+        {"id": 0, "method": "initialize", "params": {"clientInfo": {"name": "studio", "title": null, "version": "1"}, "capabilities": null}},
+        {"method": "initialized"},
+        {"id": 1, "method": "model/list", "params": {"limit": 100}},
+        {"id": 2, "method": "config/read", "params": {"includeLayers": false}},
+        {"id": 3, "method": "modelProvider/capabilities/read", "params": {}},
+        {"id": 4, "method": "skills/list", "params": {}},
+        {"id": 5, "method": "plugin/installed", "params": {}}
+      ],
+      "until": ["\"id\":1,", "\"id\":2,", "\"id\":3,", "\"id\":4,", "\"id\":5,"],
+      "limit": 45
+    },
+    "models": ["debug", "models"]
+  },
+  "never": ["--dangerously*", "--yolo*", "*danger-full-access*", "*bypass*approvals*"]
+}

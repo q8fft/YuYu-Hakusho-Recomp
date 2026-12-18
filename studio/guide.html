@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الاستخدام · Guide</title>
+<style>
+:root{color-scheme:light dark;--b:#fff;--f:#1b2230;--d:#5b6577;--l:#d9dee7;--a:#0b7c6f}
+@media (prefers-color-scheme:dark){:root{--b:#14181f;--f:#e6eaf1;--d:#9aa5b8;--l:#2c3442;--a:#4fc3b1}}
+body{background:var(--b);color:var(--f);font:17px/1.75 "Segoe UI",Tahoma,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1.2rem}
+h1{font-size:1.7rem;margin:0 0 .2rem}h2{font-size:1.25rem;margin:2.2rem 0 .4rem;color:var(--a)}h3{font-size:1.05rem;margin:1.3rem 0 .2rem}
+p,ol,ul{margin:.4rem 0}li{margin:.25rem 0}table{border-collapse:collapse;width:100%;margin:.6rem 0}td,th{border-bottom:1px solid var(--l);padding:.35rem .5rem;text-align:start}
+code,kbd{font:.9em Consolas,monospace;border:1px solid var(--l);border-radius:4px;padding:0 .35em;direction:ltr;unicode-bidi:isolate}
+.d{color:var(--d)}button{font:inherit;background:none;color:var(--a);border:1px solid var(--l);border-radius:6px;padding:.1rem .8rem;cursor:pointer;float:inline-end}
+html[lang=ar] [lang=en],html[lang=en] [lang=ar]{display:none}
+</style>
+</head>
+<body>
+<button onclick="const h=document.documentElement,e=h.lang==='ar';h.lang=e?'en':'ar';h.dir=e?'ltr':'rtl'"><span lang="ar">English</span><span lang="en">العربية</span></button>
+
+<section lang="ar">
+<h1>دليل الاستخدام</h1>
+<p class="d">اللعبة والاستوديو في برنامج واحد، على جهازك وحده. لا يُرسَل شيء إلى الإنترنت، إلا ما تعطيه بنفسك لوكيل ذكاء اصطناعي تختاره.</p>
+
+<h2>التشغيل الأول</h2>
+<ol>
+<li>افتح <code>YuYu-Hakusho.exe</code>، واختر ملف لعبتك الأصلية اليابانية (smc أو sfc) دون تعديل.</li>
+<li>تُجهَّز اللعبة من نسختك خلال نحو دقيقة. يحدث هذا مرة واحدة.</li>
+<li>بعدها تفتح اللعبة مباشرة. ولفتح الاستوديو شغّل <code>Studio.exe</code>.</li>
+</ol>
+
+<h2>اللعب</h2>
+<table>
+<tr><th>لوحة المفاتيح</th><th>زر اللعبة</th></tr>
+<tr><td>الأسهم</td><td>الاتجاهات</td></tr>
+<tr><td><kbd>X</kbd> <kbd>Z</kbd> <kbd>S</kbd> <kbd>A</kbd></td><td><kbd>A</kbd> <kbd>B</kbd> <kbd>X</kbd> <kbd>Y</kbd></td></tr>
+<tr><td><kbd>Q</kbd> <kbd>W</kbd></td><td><kbd>L</kbd> <kbd>R</kbd></td></tr>
+<tr><td><kbd>Enter</kbd> <kbd>Backspace</kbd></td><td><kbd>Start</kbd> <kbd>Select</kbd></td></tr>
+<tr><td><kbd>F11</kbd></td><td>ملء الشاشة</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>إغلاق اللعبة</td></tr>
+</table>
+<p>يد التحكم تعمل حين توصلها، واليد الثانية للاعب الثاني. حجم النافذة في الملف <code>yyh.cfg</code>.</p>
+<p>المقاتل الجديد يقف في خانة داخل شاشة الاختيار الأصلية: قف على الخانة وبدّل بين من فيها بالزرين <kbd>L</kbd> و<kbd>R</kbd>. والمعارك والفصول الجديدة في قسم مستقل داخل القائمة الرئيسية للعبة.</p>
+
+<h2>الاستوديو في خمس دقائق</h2>
+<p>كل ما تصنعه يُحفظ في «حزمة»، واللعبة الأصلية لا تتغير أبدًا. الحفظ تلقائي، وزر «تراجع» يعيد أي خطوة. شاشة اللعبة على جانب الصفحة تعرض التغيير فور حدوثه: انقرها وجرّب بنفسك.</p>
+
+<h3>١. عدّل مقاتلًا أصليًا</h3>
+<ol><li>«+ حزمة»، واكتب اسمًا.</li><li>صفحة «المقاتلون» ← «تعديل مقاتل أصلي»، واختره.</li><li>غيّر القيم في «الصفات» والألوان في «الألوان»، ثم «قاتل به».</li></ol>
+
+<h3>٢. اصنع مقاتلًا جديدًا</h3>
+<ol><li>«المقاتلون» ← «مقاتل جديد»: اسمه، والمقاتل الذي ينطلق منه.</li><li>«الخانة»: أين يقف في شاشة الاختيار.</li><li>«الصور»: ضع رسمك لوقفاته وصورته الكبيرة ولوحة اسمه. وإن لم تضع رسمًا بقيت صور الأصل بألوانك.</li><li>«الحركات»: اختر ما يفعله كل اتجاه مع كل زر. الزران <kbd>L</kbd> و<kbd>R</kbd> لا حركات لهما في اللعبة الأصلية، فهما لك.</li></ol>
+
+<h3>٣. اصنع حركة جديدة</h3>
+<ol><li>«الحركات» ← «حركة جديدة»، والحركة التي تنطلق منها.</li><li>«الخصائص»: الضرر والكلفة والمدى ونوع الحركة. لا يتغير بها إلا حركتك.</li><li>«المشهد والتوقيت» ← «افتح مشهد الأصل للتعديل»، أو ابدأ من الصفر بـ«جسم» جديد. اسحب الجسم فوق صورة اللعبة، وضع مفاتيح على شريط الزمن لتغيير الصورة والمكان والحجم والدوران.</li><li>«حدث»: صوت أو وميض أو اهتزاز أو ضربة في اللحظة التي تختارها.</li><li>«شغّل الحركة» تعرضها في معركة حقيقية.</li><li>لإعطائها لمقاتل: صفحته ← «الحركات».</li></ol>
+<p><b>لتبدو كحركات اللعبة:</b> الحركة لقطتان أو ثلاث: يجمع المقاتل قوته، ثم يطلقها، ثم يظهر الخصم وحده وهو يتلقاها (وهذه تعرضها اللعبة بنفسها). مقاتل واحد في كل لقطة، بحجم رسمه دون تكبير أو تدوير. القبضة لا تظهر بلا جذعها وعلى مسافتها منه كما في الأصل. ضع علامة على «حركة الطبقات والضوء» لتبقى الخلفية حية، واجعل المفاتيح تستمر 50 لحظة بعد طول المشهد. ولا تترك «مشهد الوصول» فارغًا وإلا تجمدت آخر صورة.</p>
+
+<h3>٤. الرسوم</h3>
+<p>صفحة «الرسوم» محرر بكسل كامل. وتستورد PNG وJPG وWebP وBMP وGIF وAseprite. «انسخ صورة أصلية» يضع صورة أصلية على الورقة لترسم على مقاسها؛ ولا تدخل الحزمة قبل أن تغيّرها. و«فحص الأسلوب» يقول إن كان رسمك بمقاس رسوم اللعبة وألوانها وخطوطها. وفي التتابع يرسم زر «الصور البينية» ما بين وضعيتين، فتكفيك الوضعيات الأساسية.</p>
+<p><b>سبريتات المقاتل.</b> هذه الصفحة تعرض كل سبريتات أي مقاتل مرتبة بحسب الوقفات والحركات والإصابة والنهايات، والأصل بجانب ما يحل محله.</p>
+<ul><li>اسحب صورة من جهازك إلى سبريت لتستبدله، أو اختر عدة سبريتات ثم «استبدل المختارة». أي دقة تصلح: يبقى الحجم والمرتكز كالأصل، وتغيّرهما بالأرقام أو بالسحب.</li><li>للمقاتل كله: «صدّر» يعطيك ملف ZIP. عدّل صوره في أي برنامج ثم أعده بزر «استورد»، فتعود كل صورة إلى مكانها.</li><li>السبريت المشترك بين حركات: اختر أن يتغير في كل الحركات أو في هذه الحركة فقط.</li><li>«▶ في اللعبة» تشغّل الحركة وتقف عند السبريت. بعض المشاهد لا تظهر إلا في أحوال خاصة من المعركة، فتقول الصفحة ذلك.</li><li>«أعد الأصلي» يعيد رسم اللعبة، وتبقى رسومك في «رسومه السابقة».</li></ul>
+
+<h3>٥. معركة وفصل</h3>
+<p>«المعارك» ← «معركة جديدة»: المقاتل والخصم والساحة واللحن وقوة الحاسوب والقواعد. والساحة الجديدة صورة من أي حجم. و«القصة» ← «فصل جديد»: كلام ومشاهد ومعارك بالترتيب الذي تريده، مع تفرّع بحسب الفوز والخسارة. ويمكن تبديل كلام أي مشهد أصلي.</p>
+
+<h3>٦. الموسيقى والأصوات</h3>
+<p>صفحة «الموسيقى» تؤلف لحنًا جديدًا، وتفتح أي لحن من اللعبة بنوتاته لتعدّله، وتستورد ملفًا جاهزًا (WAV أو OGG أو MP3). وصفحة «الأصوات» تصنع المؤثرات وتستورد التسجيلات.</p>
+
+<h3>٧. الفحص والمشاركة</h3>
+<p>صفحة «الاختبار» تجرّب كل ما في الحزمة داخل المحرك وتدلّك على كل خلل بزر يأخذك إلى مكانه. وفي صفحة «الحزمة»: «تصدير في ملف واحد» و«استيراد حزمة». ويُرفض تصدير ما فيه رسوم من اللعبة الأصلية أو ألحانها أو نصوصها كما هي.</p>
+
+<h3>٨. مساعد اختياري</h3>
+<p>كل ما سبق يعمل دون ذكاء اصطناعي. وإن كان على جهازك برنامج له (مثل Ollama أو LM Studio للنصوص، أو Stable Diffusion WebUI للصور) فاكتب رقم منفذه في صفحة «مساعد اختياري»، ليكتب حركة أو معركة أو يعيد رسم صورة. لا يدخل شيء الحزمة إلا بنقرتك، ولا يتصل الاستوديو بغير جهازك.</p>
+
+<h3>٩. وكلاء الذكاء الاصطناعي</h3>
+<p>اختياري أيضًا. إن كان على جهازك وكيل ذكاء اصطناعي يعمل من سطر الأوامر وله تعريف في المجلد studio/agents فالاستوديو يجده ويستعمله بحسابك وإعداداتك، ولا يغيّر فيها شيئًا. صفحة «وكلاء الذكاء الاصطناعي» تعرض ما وُجد، وما يستطيعه كل وكيل، والمهام الجارية والسابقة.</p>
+<ol><li>في «سبريتات المقاتل» اختر سبريتًا أو مجموعة أو حركة أو المقاتل كله، ثم «طوّر بوكيل…».</li><li>اختر المطلوب (رفع الدقة، تحسين، إعادة رسم، ملابس وألوان، وضعيات جديدة، أو اكتب ما تريد)، والوكيل ونموذجه وجهده.</li><li>تقول النافذة ما الذي يخرج من جهازك وإلى أي شركة قبل أن تبدأ. المهمة تستهلك من حصة اشتراكك عندها.</li><li>عند الانتهاء ترى كل صورة قبل وبعد، وتجرّبها في اللعبة، ثم تعتمد الكل أو بعضها أو ترفض. و«أرسل ملاحظة» تطلب تعديل ما اخترته.</li></ol>
+<p>لرفع الدقة وإعادة الرسم اختر وكيلًا له مولّد صور (تبيّن الصفحة ذلك لكل وكيل). أما الوكيل الذي لا مولّد له فيرسم ببرامج يكتبها، ويصلح أكثر لتغيير الألوان وما يشبهه.</p>
+
+<h2>إن حدث شيء</h2>
+<ul>
+<li>تبدأ اللعبة من جديد نظيفة إذا حذفت مجلد <code>game</code>: ستطلب ملفك مرة أخرى.</li>
+<li>الملف الذي تحذفه من الاستوديو ينتقل إلى <code>packs/.deleted</code>.</li>
+<li>تفاصيل آخر تشغيل في <code>game/last.log</code>.</li>
+</ul>
+
+<h2>حدود معروفة</h2>
+<ul>
+<li>يعمل على Windows 10 (1903) وما بعده، 64-بت.</li>
+<li>الصوت يصنعه محرك جديد بنوتات اللعبة وآلاتها. اللحن وتوقيته كالأصل، والموجة ليست مطابقة رقمًا برقم لجهاز 1993.</li>
+<li>كلمات السر للفصول الأصلية كما في اللعبة. والفصول الجديدة تُفتح من القائمة مباشرة ولا كلمة سر لها.</li>
+<li>بعض إضافات المتصفح التي تمنع العناوين المحلية قد تمنع الاستوديو. افتحه في متصفح آخر بالعنوان الظاهر في نافذته.</li>
+</ul>
+<p class="d">لمن يريد كتابة الحزم يدويًا: <code>docs/CONTENT_FORMAT.md</code>. ولإضافة صفحة إلى الاستوديو: <code>studio/extensions/README.md</code>.</p>
+</section>
+
+<section lang="en">
+<h1>Guide</h1>
+<p class="d">The game and the studio are one program, on your computer alone. Nothing is sent to the internet, except what you yourself give to an AI agent of your choice.</p>
+
+<h2>First start</h2>
+<ol>
+<li>Open <code>YuYu-Hakusho.exe</code> and choose your own unmodified Japanese original (smc or sfc).</li>
+<li>The game is made ready from your copy in about a minute. This happens once.</li>
+<li>From then on the game opens at once. <code>Studio.exe</code> opens the studio.</li>
+</ol>
+
+<h2>Playing</h2>
+<table>
+<tr><th>Keyboard</th><th>The game's button</th></tr>
+<tr><td>Arrows</td><td>Directions</td></tr>
+<tr><td><kbd>X</kbd> <kbd>Z</kbd> <kbd>S</kbd> <kbd>A</kbd></td><td><kbd>A</kbd> <kbd>B</kbd> <kbd>X</kbd> <kbd>Y</kbd></td></tr>
+<tr><td><kbd>Q</kbd> <kbd>W</kbd></td><td><kbd>L</kbd> <kbd>R</kbd></td></tr>
+<tr><td><kbd>Enter</kbd> <kbd>Backspace</kbd></td><td><kbd>Start</kbd> <kbd>Select</kbd></td></tr>
+<tr><td><kbd>F11</kbd></td><td>Whole screen</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close the game</td></tr>
+</table>
+<p>A gamepad works as soon as it is plugged in; a second one is player two. The window's size is in <code>yyh.cfg</code>.</p>
+<p>A new fighter stands in a cell of the original select screen: stand on the cell and change who is in it with <kbd>L</kbd> and <kbd>R</kbd>. New battles and chapters have a section of their own in the game's main menu.</p>
+
+<h2>The studio in five minutes</h2>
+<p>All you make is kept in a "pack"; the original game never changes. Saving is automatic and Undo takes back any step. The game's screen beside the page shows a change as it happens: click it and play.</p>
+
+<h3>1. Change an original fighter</h3>
+<ol><li>"+ Pack", and a name.</li><li>Fighters → "Change an original", and choose one.</li><li>Change the values under "Qualities" and the colours under "Colours", then "Fight with it".</li></ol>
+
+<h3>2. Make a new fighter</h3>
+<ol><li>Fighters → "A new fighter": its name and the fighter it starts from.</li><li>"Cell": where it stands on the select screen.</li><li>"Pictures": your own drawings for its poses, portrait and name plate. Without any it keeps its base's pictures in your colours.</li><li>"Moves": what each direction does with each button. <kbd>L</kbd> and <kbd>R</kbd> have no moves in the original game, so they are yours.</li></ol>
+
+<h3>3. Make a new move</h3>
+<ol><li>Moves → "A new move", and the move it starts from.</li><li>"Values": damage, cost, reach and the kind of move. Only your move changes.</li><li>"Scene and timing" → "Open the original scene", or begin from nothing with a new "figure". Drag the figure over the game's picture, and put keys on the line of time to change its picture, place, size and turn.</li><li>"event": a sound, a flash, a shake or a hit at the tick you choose.</li><li>"Play the move" shows it in a real battle.</li><li>To give it to a fighter: the fighter's page → "Moves".</li></ol>
+<p><b>To look like the game's own:</b> a move is two or three shots: the fighter gathers his strength, lets it go, and then the other one is seen alone being hit (the game shows that by itself). One fighter in each shot, as large as he is drawn, not enlarged or turned. A fist never without its torso, and at the distance the original has. Tick "moving layers and light" so the background lives, let the keys go on 50 ticks past the scene's length, and do not leave the arrival empty or the last picture freezes.</p>
+
+<h3>4. Art</h3>
+<p>The Art page is a full pixel editor and reads PNG, JPG, WebP, BMP, GIF and Aseprite files. "Copy an original picture" puts an original picture on the sheet so you can draw to its size; it does not enter the pack before you have changed it. The style check tells whether your drawing has the size, colours and lines of the game's. In a sequence the button "In-betweens" draws what lies between two poses, so the key poses are enough.</p>
+<p><b>Fighter's sprites.</b> This page shows all sprites of any fighter by stance, move, being hit and how a fight ends, with the original beside what takes its place.</p>
+<ul><li>Drop a picture from your computer on a sprite to replace it, or choose several and press "Replace the chosen". Any resolution will do: size and anchor stay the original's, and you can change them by number or by dragging.</li><li>For the whole fighter: "Export" gives you a ZIP. Change its pictures in any program and give it back with "Bring in"; each picture finds its place again.</li><li>A sprite that several moves share: choose whether it changes in every move or only in this one.</li><li>"▶ In the game" plays the move and stops at the sprite. Some scenes only come up in particular fights; the page then says so.</li><li>"The game's own" gives the original back, and your drawings stay under "Its drawings so far".</li></ul>
+
+<h3>5. A battle and a chapter</h3>
+<p>Battles → "A new battle": fighter, opponent, stage, music, the computer's play and rules. A new stage is a picture of any size. Story → "A new chapter": words, scenes and battles in any order, going on differently after a win or a loss. The words of any original scene can be changed too.</p>
+
+<h3>6. Music and sounds</h3>
+<p>The Music page composes a new tune, opens any tune of the game with its notes, and brings in finished files (WAV, OGG or MP3). The Sounds page makes effects and brings in recordings.</p>
+
+<h3>7. Testing and sharing</h3>
+<p>The Test page tries everything in the pack inside the engine, and leads you to each fault with a button. On the Pack page: "Export as one file" and "Import a pack". A pack that holds drawings, tunes or words of the original game as they are is refused.</p>
+
+<h3>8. Optional helper</h3>
+<p>Everything above works without AI. If a program with a model runs on your computer (Ollama or LM Studio for text, the Stable Diffusion web interface for pictures), give its port on the page "Optional helper" and it can write a move or a battle, or redraw a picture. Nothing enters the pack without your click, and the studio reaches nothing but your computer.</p>
+
+<h3>9. AI agents</h3>
+<p>Optional as well. If a command-line AI agent that has a definition in studio/agents is on your computer, the studio finds it and uses it with your account and your settings, and changes none of them. The page "AI agents" shows what was found, what each can do, and the jobs that run or ran.</p>
+<ol><li>On "Fighter's sprites" choose a sprite, a group, a move or the whole fighter, then "Develop with an agent…".</li><li>Choose what you want (higher resolution, better detail, a new drawing, clothes and colours, new poses, or your own words), the agent, its model and effort.</li><li>The window says what leaves your computer and to which company before you start. The job uses the quota of your subscription there.</li><li>When it is done you see each picture before and after, try it in the game, and accept all, some or none. "Send a remark" asks for a change of those you chose.</li></ol>
+<p>For higher resolution and new drawings choose an agent with a picture generator (the page shows which have one). An agent without one draws by programs it writes, which suits a change of colours and the like.</p>
+
+<h2>If something happens</h2>
+<ul>
+<li>Delete the folder <code>game</code> to begin anew: it asks for your file again.</li>
+<li>A file you delete in the studio goes to <code>packs/.deleted</code>.</li>
+<li>Details of the last run: <code>game/last.log</code>.</li>
+</ul>
+
+<h2>Known limits</h2>
+<ul>
+<li>Windows 10 (1903) or later, 64-bit.</li>
+<li>The sound is made by a new engine from the game's own notes and instruments. Tunes and their timing are the original's; the wave is not number for number that of a 1993 console.</li>
+<li>Passwords of the original chapters work as in the game. New chapters open from the menu and have no passwords.</li>
+<li>Browser add-ons that block local addresses may block the studio. Open the address shown in its window in another browser.</li>
+</ul>
+<p class="d">To write packs by hand: <code>docs/CONTENT_FORMAT.md</code>. To add a page to the studio: <code>studio/extensions/README.md</code>.</p>
+</section>
+<script>if(localStorage.lang==='en'||(!localStorage.lang&&!navigator.language.startsWith('ar')))document.querySelector('button').click()</script>
+</body>
+</html>

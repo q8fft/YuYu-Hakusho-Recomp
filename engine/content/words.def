@@ -1,0 +1,175 @@
+/* words.def - every word of a pack.json: ONE table, read by the engine (words.c: a word that is not here is named with its line and
+ * the nearest one that is; rules.c and fighter.c take their conditions, actions, triggers and values from it), by the studio's check
+ * (through the engine's messages) and by tools/pack_faults.py words, which holds the documentation, the studio's lists and the
+ * engine's sources against it. Holds no game data.
+ * PLACE(ID, what)        a kind of object; its words follow
+ * KEY(ID, word, leads)   a word it knows; leads: the place of the object (or of each item of the list) it holds, or ANY: not looked into
+ * NAMES(ID, leads)       its other words are names the pack gives; the last one that fits
+ * LIST(ID, what)         a place whose words are the texts that may stand there
+ * STAT, COM, COND, ACT, ON   the same with what the engine keeps beside the word */
+#ifndef STAT
+#define STAT(word) KEY(STATS, word, ANY)
+#endif
+#ifndef COM
+#define COM(word, at, n) KEY(COMS, word, NUMBERS)
+#endif
+#ifndef COND
+#define COND(id, word, leads) KEY(IF, word, leads)
+#endif
+#ifndef ACT
+#define ACT(id, word, leads) KEY(DO, word, leads)
+#endif
+#ifndef ON
+#define ON(id, word) KEY(TRIGGERS, word, ANY)
+#endif
+
+PLACE(PACK, "a pack")
+KEY(PACK, "yyh_pack", ANY) KEY(PACK, "id", ANY) KEY(PACK, "name", ANY) KEY(PACK, "about", ANY) KEY(PACK, "author", ANY) KEY(PACK, "license", ANY)
+KEY(PACK, "version", ANY) KEY(PACK, "requires", ANY) KEY(PACK, "order", ANY)
+KEY(PACK, "fighters", FIGHTERS) KEY(PACK, "moves", MOVES) KEY(PACK, "scenes", SCENES) KEY(PACK, "battles", BATTLES) KEY(PACK, "stages", STAGES)
+KEY(PACK, "songs", SONGS) KEY(PACK, "sounds", SOUNDS) KEY(PACK, "chapters", CHAPTERS) KEY(PACK, "rules", RULESETS) KEY(PACK, "fonts", FONT)
+KEY(PACK, "pictures", ANY) KEY(PACK, "art_from", ANY) KEY(PACK, "sequences", ANY)      /* the studio's notes */
+PLACE(FIGHTERS, "fighters") NAMES(FIGHTERS, FIGHTER)
+PLACE(MOVES, "moves") NAMES(MOVES, MOVE)
+PLACE(SCENES, "scenes") NAMES(SCENES, SCENE)
+PLACE(BATTLES, "battles") NAMES(BATTLES, BATTLE)
+PLACE(STAGES, "stages") NAMES(STAGES, STAGE)
+PLACE(SONGS, "songs") NAMES(SONGS, SONG)
+PLACE(SOUNDS, "sounds") NAMES(SOUNDS, SOUND)
+PLACE(CHAPTERS, "chapters") NAMES(CHAPTERS, CHAPTER)
+PLACE(RULESETS, "rules") NAMES(RULESETS, RULESET)
+
+PLACE(FIGHTER, "a fighter")
+KEY(FIGHTER, "base", ANY) KEY(FIGHTER, "name", ANY) KEY(FIGHTER, "cell", ANY) KEY(FIGHTER, "palette", PALETTE) KEY(FIGHTER, "stats", STATS)
+KEY(FIGHTER, "com", COMS) KEY(FIGHTER, "ai", AI) KEY(FIGHTER, "rules", RULE) KEY(FIGHTER, "moves", COMMANDS) KEY(FIGHTER, "stance", STANCE)
+KEY(FIGHTER, "art", ART) KEY(FIGHTER, "art_in", ART_IN) KEY(FIGHTER, "portrait", IMAGE) KEY(FIGHTER, "plate", IMAGE) KEY(FIGHTER, "voice", VOICE)
+PLACE(PALETTE, "a palette")
+KEY(PALETTE, "swap", ANY) KEY(PALETTE, "second", PALETTE)
+KEY(PALETTE, "1", ANY) KEY(PALETTE, "2", ANY) KEY(PALETTE, "3", ANY) KEY(PALETTE, "4", ANY) KEY(PALETTE, "5", ANY) KEY(PALETTE, "6", ANY)
+KEY(PALETTE, "7", ANY) KEY(PALETTE, "8", ANY) KEY(PALETTE, "9", ANY) KEY(PALETTE, "10", ANY) KEY(PALETTE, "11", ANY) KEY(PALETTE, "12", ANY)
+KEY(PALETTE, "13", ANY) KEY(PALETTE, "14", ANY) KEY(PALETTE, "15", ANY)
+LIST(STATS, "the stats")
+STAT("damage_taken") STAT("charge_time") STAT("fixed_power") STAT("alt_power") STAT("stagger") STAT("knockdown") STAT("getup")
+PLACE(COMS, "the computer's values")                                /* the computer's way to play a fighter: where it stands, how many */
+COM("direction", 0, 3) COM("adapt", 3, 18) COM("wait", 21, 1) COM("pool", 22, 1) COM("down_retry", 23, 1) COM("weight.forward", 24, 4)
+COM("weight.down", 28, 4) COM("weight.up", 32, 4) COM("weight.back_vs_strike", 36, 4) COM("weight.back", 40, 4) COM("target.forward", 44, 1)
+COM("target.up", 45, 4) COM("target.down", 49, 1) COM("commit_a", 50, 6) COM("target.back", 56, 1) COM("commit_b", 57, 7)
+COM("press", 64, 1) COM("meter", 65, 1) COM("charge", 66, 2) COM("charge2", 68, 2) COM("bias_other", 70, 3) COM("bias_down", 73, 3)
+COM("counter_low", 76, 2) COM("counter", 78, 2) COM("charge_try", 80, 1) COM("tactic", 81, 4) COM("low_hp", 85, 1) COM("low_hp_move", 86, 2)
+COM("choose3", 88, 2) COM("target.forward2", 90, 1) COM("choose5", 91, 2) COM("charge5", 93, 1) COM("choose2", 94, 2) COM("choose1", 96, 6)
+COM("down_count", 102, 1) COM("choose1b", 103, 2) COM("charge1", 105, 1) COM("plan_start", 106, 1) COM("spend_delay", 107, 1)
+PLACE(NUMBERS, "numbers") NAMES(NUMBERS, ANY)
+PLACE(COMMANDS, "the moves of a fighter")
+KEY(COMMANDS, "forward", PRESS) KEY(COMMANDS, "back", PRESS) KEY(COMMANDS, "up", PRESS) KEY(COMMANDS, "down", PRESS) KEY(COMMANDS, "down2", PRESS)
+PLACE(PRESS, "a direction")
+KEY(PRESS, "a", USE) KEY(PRESS, "b", USE) KEY(PRESS, "x", USE) KEY(PRESS, "y", USE) KEY(PRESS, "l", USE) KEY(PRESS, "r", USE)
+PLACE(USE, "one of several moves")
+KEY(USE, "use", ANY) KEY(USE, "if", IF) KEY(USE, "weight", ANY)
+PLACE(STANCE, "a stance")
+KEY(STANCE, "0", IMAGE) KEY(STANCE, "1", IMAGE) KEY(STANCE, "2", IMAGE) KEY(STANCE, "3", IMAGE) KEY(STANCE, "4", IMAGE)
+KEY(STANCE, "5", IMAGE) KEY(STANCE, "6", IMAGE) KEY(STANCE, "7", IMAGE) KEY(STANCE, "8", IMAGE) KEY(STANCE, "9", IMAGE) KEY(STANCE, "every", ANY)
+PLACE(ART, "art") NAMES(ART, IMAGE)
+PLACE(ART_IN, "art_in") NAMES(ART_IN, ART)
+PLACE(VOICE, "a voice")
+KEY(VOICE, "0", HEARD) KEY(VOICE, "1", HEARD) KEY(VOICE, "2", HEARD) KEY(VOICE, "3", HEARD) KEY(VOICE, "4", HEARD) KEY(VOICE, "5", HEARD)
+KEY(VOICE, "6", HEARD) KEY(VOICE, "7", HEARD) KEY(VOICE, "8", HEARD) KEY(VOICE, "9", HEARD) KEY(VOICE, "10", HEARD) KEY(VOICE, "11", HEARD)
+KEY(VOICE, "12", HEARD) KEY(VOICE, "13", HEARD) KEY(VOICE, "14", HEARD) KEY(VOICE, "15", HEARD)
+PLACE(HEARD, "a sound")
+KEY(HEARD, "file", ANY) KEY(HEARD, "volume", ANY) KEY(HEARD, "loop", ANY)
+PLACE(IMAGE, "a picture")
+KEY(IMAGE, "file", ANY) KEY(IMAGE, "ref", ANY) KEY(IMAGE, "paint", ANY) KEY(IMAGE, "paint_x", ANY) KEY(IMAGE, "paint_y", ANY) KEY(IMAGE, "rect", ANY)
+KEY(IMAGE, "colors", ANY) KEY(IMAGE, "origin", ANY) KEY(IMAGE, "size", ANY) KEY(IMAGE, "smooth", ANY) KEY(IMAGE, "second", IMAGE)
+
+PLACE(MOVE, "a move")
+KEY(MOVE, "base", ANY) KEY(MOVE, "name", ANY) KEY(MOVE, "class", ANY) KEY(MOVE, "effect", ANY) KEY(MOVE, "cost", ANY) KEY(MOVE, "power", ANY)
+KEY(MOVE, "damage", ANY) KEY(MOVE, "stun", ANY) KEY(MOVE, "hits", HITS) KEY(MOVE, "rules", RULE) KEY(MOVE, "scene", SCENE)
+KEY(MOVE, "scene_arrive", SCENE) KEY(MOVE, "scene_hit", SCENE) KEY(MOVE, "scene_miss", SCENE)
+PLACE(HITS, "hits")
+KEY(HITS, "count", ANY) KEY(HITS, "every", ANY)
+
+PLACE(SCENE, "a scene")
+KEY(SCENE, "name", ANY) KEY(SCENE, "length", ANY) KEY(SCENE, "background", ANY) KEY(SCENE, "effects", ANY) KEY(SCENE, "then", SCENE)
+KEY(SCENE, "message", MESSAGE) KEY(SCENE, "images", IMAGES) KEY(SCENE, "actors", ACTOR) KEY(SCENE, "events", EVENT)
+PLACE(IMAGES, "the images of a scene") NAMES(IMAGES, IMAGE)
+PLACE(MESSAGE, "a message")
+KEY(MESSAGE, "t", ANY) KEY(MESSAGE, "ticks", ANY) KEY(MESSAGE, "text", ANY) KEY(MESSAGE, "message", ANY)
+#define POSE(ID) \
+  KEY(ID, "x", ANY) KEY(ID, "y", ANY) KEY(ID, "scale", ANY) KEY(ID, "tremble", ANY) KEY(ID, "rotate", ANY) KEY(ID, "alpha", ANY) KEY(ID, "flip", ANY) \
+  KEY(ID, "hide", ANY) KEY(ID, "level", ANY) KEY(ID, "row", ANY) KEY(ID, "ease", EASES) KEY(ID, "tint", ANY) KEY(ID, "tint_by", ANY)
+PLACE(ACTOR, "an actor")
+KEY(ACTOR, "who", WHOSE) KEY(ACTOR, "front", ANY) KEY(ACTOR, "blend", BLENDS) KEY(ACTOR, "keys", POINT) POSE(ACTOR)
+PLACE(POINT, "a key of an actor")
+KEY(POINT, "t", ANY) KEY(POINT, "frame", IMAGE) KEY(POINT, "every", ANY) KEY(POINT, "times", ANY) POSE(POINT)
+#undef POSE
+LIST(EASES, "\"ease\"")
+KEY(EASES, "linear", ANY) KEY(EASES, "hold", ANY) KEY(EASES, "in", ANY) KEY(EASES, "out", ANY) KEY(EASES, "inout", ANY)
+LIST(BLENDS, "\"blend\"")
+KEY(BLENDS, "mix", ANY) KEY(BLENDS, "add", ANY) KEY(BLENDS, "subtract", ANY) KEY(BLENDS, "multiply", ANY)
+LIST(WHOSE, "\"who\"")
+KEY(WHOSE, "self", ANY) KEY(WHOSE, "target", ANY)
+PLACE(EVENT, "an event")
+KEY(EVENT, "t", ANY) KEY(EVENT, "to", ANY) KEY(EVENT, "scroll", ANY) KEY(EVENT, "x", ANY) KEY(EVENT, "y", ANY) KEY(EVENT, "sound", HEARD)
+KEY(EVENT, "shake", ANY) KEY(EVENT, "flash", ANY) KEY(EVENT, "ticks", ANY)
+
+PLACE(RULESET, "an entry of rules")
+KEY(RULESET, "name", ANY) KEY(RULESET, "battle", ANY) KEY(RULESET, "rules", RULE)
+PLACE(RULE, "a rule")
+KEY(RULE, "on", TRIGGERS) KEY(RULE, "if", IF) KEY(RULE, "do", DO)
+LIST(TRIGGERS, "\"on\"")
+ON(ENTER, "enter") ON(EXCHANGE, "exchange") ON(USE, "use") ON(HIT, "hit") ON(HURT, "hurt") ON(WIN, "win") ON(DOWN, "down")
+PLACE(IF, "a condition")
+COND(HP_BELOW, "hp_below", ANY) COND(HP_ABOVE, "hp_above", ANY) COND(TARGET_HP_BELOW, "target_hp_below", ANY) COND(TARGET_HP_ABOVE, "target_hp_above", ANY)
+COND(POWER_ABOVE, "power_above", ANY) COND(POWER_BELOW, "power_below", ANY) COND(SPIRIT_ABOVE, "spirit_above", ANY) COND(SPIRIT_BELOW, "spirit_below", ANY)
+COND(CHARGE_ABOVE, "charge_above", ANY) COND(EXCHANGE_ABOVE, "exchange_above", ANY) COND(EVERY, "every", ANY) COND(CHANCE, "chance", ANY)
+COND(COMPUTER, "computer", ANY) COND(SIDE, "side", ANY) COND(FIGHTER, "fighter", ANY) COND(TARGET_FIGHTER, "target_fighter", ANY)
+COND(MOVE, "move", ANY) COND(TARGET_MOVE, "target_move", ANY) COND(ATTACKED, "attacked", ANY) COND(STAGE, "stage", ANY) COND(BATTLE, "battle", ANY)
+COND(VAR, "var", COUNTERS) COND(NOT, "not", IF) COND(ANY, "any", IF) COND(ALL, "all", IF)
+PLACE(COUNTERS, "counters") NAMES(COUNTERS, ANY)
+PLACE(DO, "an action")
+ACT(HEAL, "heal", ANY) ACT(HURT, "hurt", ANY) ACT(DRAIN, "drain", ANY) ACT(POWER, "power", ANY) ACT(SPIRIT, "spirit", ANY) ACT(STAT, "stat", STATS)
+ACT(VALUE, "value", VALUES) ACT(DEALT, "dealt", ANY) ACT(TAKEN, "taken", ANY) ACT(VAR, "var", COUNTERS) ACT(TRANSFORM, "transform", ANY)
+ACT(SOUND, "sound", HEARD) ACT(SHAKE, "shake", ANY) ACT(FLASH, "flash", ANY)
+ACT(WITH_WHO, "who", WHOSE) ACT(WITH_BY, "by", ANY) ACT(WITH_EXCHANGES, "exchanges", ANY) ACT(WITH_SECONDS, "seconds", ANY) ACT(WITH_TICKS, "ticks", ANY)
+LIST(VALUES, "the values of a move")
+KEY(VALUES, "cost", ANY) KEY(VALUES, "power", ANY) KEY(VALUES, "damage", ANY) KEY(VALUES, "stun", ANY)
+PLACE(AI, "a rule of \"ai\"")
+KEY(AI, "if", IF) KEY(AI, "use", ANY) KEY(AI, "weight", ANY) KEY(AI, "act", ANY) KEY(AI, "charge", ANY)
+
+PLACE(BATTLE, "a battle")
+KEY(BATTLE, "base", ANY) KEY(BATTLE, "name", ANY) KEY(BATTLE, "menu", ANY) KEY(BATTLE, "fighter", ANY) KEY(BATTLE, "opponent", ANY) KEY(BATTLE, "players", ANY)
+KEY(BATTLE, "mode", ANY) KEY(BATTLE, "stage", ANY) KEY(BATTLE, "song", ANY) KEY(BATTLE, "hp", SIDES) KEY(BATTLE, "power", SIDES)
+KEY(BATTLE, "spirit", SIDES) KEY(BATTLE, "com", COMS) KEY(BATTLE, "ai", AI) KEY(BATTLE, "rules", RULE)
+PLACE(SIDES, "the two of a battle")
+KEY(SIDES, "fighter", ANY) KEY(SIDES, "opponent", ANY)
+PLACE(STAGE, "a stage")
+KEY(STAGE, "base", ANY) KEY(STAGE, "name", ANY) KEY(STAGE, "image", IMAGE) KEY(STAGE, "view", IMAGE) KEY(STAGE, "ground", IMAGE)
+KEY(STAGE, "sky", IMAGE) KEY(STAGE, "random", ANY)
+PLACE(CHAPTER, "a chapter")
+KEY(CHAPTER, "base", ANY) KEY(CHAPTER, "name", ANY) KEY(CHAPTER, "menu", ANY) KEY(CHAPTER, "fighter", ANY) KEY(CHAPTER, "steps", STEP) KEY(CHAPTER, "say", PAGE)
+PLACE(STEP, "a step of a chapter")
+KEY(STEP, "label", ANY) KEY(STEP, "battle", ANY) KEY(STEP, "win", ANY) KEY(STEP, "lose", ANY) KEY(STEP, "say", PAGE) KEY(STEP, "scene", ANY)
+KEY(STEP, "original", ANY) KEY(STEP, "goto", ANY) KEY(STEP, "end", ANY) KEY(STEP, "song", ANY)
+PLACE(PAGE, "a page of a chapter")
+KEY(PAGE, "text", ANY) KEY(PAGE, "ticks", ANY) KEY(PAGE, "speed", ANY) KEY(PAGE, "before", ANY) KEY(PAGE, "sound", HEARD) KEY(PAGE, "song", ANY)
+PLACE(FONT, "a font")
+KEY(FONT, "file", ANY) KEY(FONT, "chars", ANY) KEY(FONT, "cell", ANY) KEY(FONT, "up", ANY) KEY(FONT, "fixed", ANY)
+
+PLACE(SONG, "a song")
+KEY(SONG, "base", ANY) KEY(SONG, "name", ANY) KEY(SONG, "from", ANY) KEY(SONG, "echo", ANY) KEY(SONG, "file", ANY) KEY(SONG, "volume", ANY)
+KEY(SONG, "loop", ANY) KEY(SONG, "patterns", ANY) KEY(SONG, "order", ANY) KEY(SONG, "instruments", INSTRUMENTS)
+KEY(SONG, "beats", ANY) KEY(SONG, "edited_from", ANY)               /* the studio's notes */
+PLACE(INSTRUMENTS, "instruments") NAMES(INSTRUMENTS, INSTRUMENT)
+PLACE(INSTRUMENT, "an instrument")
+KEY(INSTRUMENT, "sound", HEARD) KEY(INSTRUMENT, "base", ANY) KEY(INSTRUMENT, "loop", ANY) KEY(INSTRUMENT, "key", ANY) KEY(INSTRUMENT, "adsr", ANY)
+KEY(INSTRUMENT, "tune", ANY) KEY(INSTRUMENT, "name", ANY)
+PLACE(SOUND, "a sound entry")
+KEY(SOUND, "base", ANY) KEY(SOUND, "name", ANY) KEY(SOUND, "file", ANY) KEY(SOUND, "volume", ANY) KEY(SOUND, "loop", ANY)
+#undef PLACE
+#undef KEY
+#undef NAMES
+#undef LIST
+#undef STAT
+#undef COM
+#undef COND
+#undef ACT
+#undef ON

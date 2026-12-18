@@ -1,0 +1,23 @@
+{
+  "id": "agy",
+  "name": "AGY CLI",
+  "provider": "Google",
+  "programs": ["agy", "%LOCALAPPDATA%/agy/bin/agy.exe"],
+  "module": "agy.js",
+  "asks": {
+    "version": ["--version"],
+    "state": {
+      "args": ["acp"],
+      "stdin": [
+        {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": 1, "clientCapabilities": {}}},
+        {"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": "{here}", "mcpServers": []}}
+      ],
+      "until": ["\"id\":1"],
+      "limit": 45
+    },
+    "skills": ["-p", "/skills", "--output-format", "stream-json"],
+    "plugins": ["plugin", "list", "--json"],
+    "servers": ["mcp", "list"]
+  },
+  "never": ["*dangerously*skip*permissions*"]
+}

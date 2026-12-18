@@ -1,0 +1,22 @@
+{
+  "id": "claude",
+  "name": "Claude Code CLI",
+  "provider": "Anthropic",
+  "programs": ["claude", "%USERPROFILE%/.local/bin/claude.exe", "%APPDATA%/npm/claude.cmd"],
+  "module": "claude.js",
+  "asks": {
+    "version": ["--version"],
+    "state": {
+      "args": ["-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"],
+      "stdin": [
+        {"type": "control_request", "request_id": "models", "request": {"subtype": "initialize"}},
+        {"type": "control_request", "request_id": "settings", "request": {"subtype": "get_settings"}},
+        {"type": "control_request", "request_id": "servers", "request": {"subtype": "mcp_status"}}
+      ],
+      "until": ["\"request_id\":\"models\"", "\"request_id\":\"settings\"", "\"request_id\":\"servers\""],
+      "limit": 45
+    },
+    "plugins": ["plugin", "list", "--json"]
+  },
+  "never": ["--dangerously*", "--allow-dangerously*", "*bypassPermissions*"]
+}
