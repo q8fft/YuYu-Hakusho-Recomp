@@ -21,11 +21,13 @@ a changed mixer can be linked into the program again, which the public source al
 | [SDL 3](https://www.libsdl.org) 3.4 | window, sound, gamepads (linked into the program) | zlib | `sdl3.txt` |
 | yuv2rgb, © Adrien Descamps (inside SDL 3) | picture formats | BSD 3-clause | `sdl3-yuv2rgb.txt` |
 | HIDAPI, © Alan Ott, Signal 11 Software (inside SDL 3) | gamepads | HIDAPI original licence | `sdl3-hidapi.txt` |
-| mingw-w64 runtime | start-up and C library of the program (and of the NDK's Clang in test packages) | ZPL 2.1 and others | `mingw-w64-runtime.txt` |
+| mingw-w64 runtime | start-up and C library of the program (and of the NDK's Clang in test packages only) | ZPL 2.1 and others | `mingw-w64-runtime.txt` |
 | GCC runtime library | the program | GPL 3 with the GCC Runtime Library Exception | none required |
-| [Clang](https://llvm.org) 21 for Windows: an official LLVM release in a zip for publication; in test packages, Clang 21 as built for Android NDK r29 (with Android's patches) | preparing the player's own copy | Apache 2.0 with LLVM exceptions | `llvm.txt`; test packages also `clang-notice.txt`, the NDK build's own notice |
-| zstd (inside the NDK's Clang) | needed by that Clang | BSD | `zstd.txt` |
-| winpthreads (mingw-w64) | needed by the NDK's Clang | MIT and BSD | `winpthreads.txt` |
+| [Clang](https://llvm.org) 23.1.7 for Windows, LLVM's official release (in test packages: Clang 21 as built for Android NDK r29, with Android's patches) | preparing the player's own copy | Apache 2.0 with LLVM exceptions | `llvm.txt`; test packages also `clang-notice.txt`, the NDK build's own notice |
+| zstd (inside Clang) | needed by Clang | BSD | `zstd.txt` |
+| zlib 1.3.2 (inside the official Clang) | needed by Clang | zlib | `zlib.txt` |
+| rpmalloc (inside the official Clang; LLVM's own copy) | Clang's memory allocator | Apache 2.0 with LLVM exceptions, as the rest of LLVM | `llvm.txt` |
+| winpthreads (mingw-w64) | needed by the NDK's Clang only (test packages) | MIT and BSD | `winpthreads.txt` |
 | [Python](https://www.python.org) 3.13 | running the lifter on the player's computer | PSF License 2 | `python.txt`, `python-incorporated.txt` |
 | mimalloc, HACL* and others (inside Python) | needed by Python | MIT and others | `python-incorporated.txt` |
 | Microsoft Visual C++ runtime | needed by Python | Visual Studio redistributable file | conditions in `python.txt` |

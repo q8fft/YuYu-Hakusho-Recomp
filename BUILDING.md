@@ -13,7 +13,7 @@ checkout, in **Git Bash** or the **MSYS2 shell**, unless it says otherwise.
 | Pillow | any recent | `pip install Pillow` | the package (its icon) |
 | numpy | any recent | `pip install numpy` | only `tools/hd_check.py` |
 | SDL | 3.4 source (3.4.10 is the version tested) | <https://github.com/libsdl-org/SDL/releases> | window, input, sound |
-| LLVM clang for Windows | an official LLVM release for Windows (LLVM 21), for a package to publish; test packages were made with LLVM 21 as built for Android NDK r29 | <https://github.com/llvm/llvm-project/releases> | only the release package: it is copied into the package and compiles the game's logic on the player's computer |
+| LLVM clang for Windows | an official LLVM release for Windows (23.1.7 is the version tested and packed in the 1.3 release), for a package to publish; earlier test packages were made with LLVM 21 as built for Android NDK r29 | <https://github.com/llvm/llvm-project/releases> | only the release package: it is copied into the package and compiles the game's logic on the player's computer |
 | Node.js | 22 (tested with 22.17.1) | <https://nodejs.org> | only `tools/move_lab.py` |
 | Your cartridge file | see below | your own copy | the game's logic is made from it |
 
@@ -129,7 +129,8 @@ python tools/release/package.py scan       # searches what was made for anything
 python tools/release/package.py source     # a source archive: what this page needs and no more
 ```
 
-`build` needs:
+`build` uses the same build folder as the program: build it first ([Build](#build)), so that SDL and the game's logic are there.
+It needs:
 
 - the MinGW tools (gcc, CMake and Ninja from `YYH_MINGW`) and Pillow;
 - an LLVM clang for Windows. It is found through `YYH_LLVM` (the folder of an official LLVM release, whose `bin` holds
@@ -138,25 +139,32 @@ python tools/release/package.py source     # a source archive: what this page ne
 
 **A zip for publication must be built with an official LLVM release** (Apache 2.0 with LLVM exceptions). The Android NDK's
 clang works for test packages, but the NDK's own terms on giving its files away have not been checked, so `build` refuses to
-make a zip with it unless `--draft` is given. Only packages with the NDK's clang (LLVM 21, NDK r29) were tested.
+make a zip with it unless `--draft` is given. The 1.3 release zip was built and tested with LLVM's official clang 23.1.7 for
+Windows (`clang+llvm-23.1.7-x86_64-pc-windows-msvc`; only its `bin/clang.exe` and `lib/clang/23/include` are needed); earlier
+test packages used the NDK's clang (LLVM 21, NDK r29).
 
 `build` runs the scan by itself and stops if the scan finds anything. `scan --control` plants a piece of the cartridge and exits
 0 when the scan finds it.
 
-The package's `README.txt` has a line `Source: <repository address, filled in when published>`. While that placeholder is
-there, `build` refuses to make a zip. Fill in the address before a release, or pass `--draft` (a zip for testing) or `--no-zip`
-(the folder only).
+The package's `README.txt` names the source's address on its `Source:` line and on its Arabic `المصدر:` line. `build` refuses to
+make a zip while either line is empty or still holds the placeholder `<repository address, filled in when published>`; a fork
+that publishes its own zip writes its own address there. `--draft` (a zip for testing) and `--no-zip` (the folder only) skip
+this. The scan leaves that address out of its search for names, and finds the same names anywhere else.
 
 From a fresh clone of this repository:
 
 | Step | Result |
 |---|---|
-| `build` without `--draft` | refused at once (exit 1), with the placeholder message |
+| `build` without `--draft`, the placeholder still in `README.txt` | refused at once (exit 1), with the placeholder message |
 | `build --draft` (NDK clang) | exit 0 in 115 s: 99 files, 146.1 MB, zip 54.4 MB |
 | `scan` and `scan --control` | 0 and 0 (the control found its plant) |
 | `build` with the placeholder filled in and the NDK's clang | refused (exit 1): a zip to publish needs an official LLVM release |
 | `release/logic_check.py program --zip ZIP` | 0 in 364 s |
 | `release/start_check.py --zip ZIP` | 0 in 221 s |
+| `build` with LLVM's official clang 23.1.7 and the address filled in (1.3's release zip), after the program's build (281 s) | exit 0 in 71 s: 98 files, 132.3 MB, zip 51.4 MB |
+| `scan` and `scan --control` on that package | 0 and 0 |
+| that zip, extracted with Windows' own `Expand-Archive`: the first start's preparation, then a headless start | 0 in 119 s, then 0 in 25 s |
+| `release/logic_check.py program --zip ZIP` and `release/start_check.py --zip ZIP` on that zip | 0 in 257 s (4 of 4 held), 0 in 148 s (53 held) |
 
 The package contains:
 
@@ -176,7 +184,7 @@ the tools and versions it was made with.
 | `YYH_PACKAGE_HOME` | `<tree>/package` | where the package folder and the zip are written |
 | `YYH_MINGW` | `C:\msys64\mingw64\bin` | the MinGW-w64 `bin` folder |
 | `YYH_CMAKE`, `YYH_NINJA` | `cmake.exe`, `ninja.exe` in `YYH_MINGW` | another CMake or Ninja |
-| `YYH_LLVM` | `%ProgramFiles%\LLVM`, else the newest NDK under `%LOCALAPPDATA%\Android\Sdk` | the folder whose `bin` holds `clang.exe`: an official LLVM release for a zip to publish |
+| `YYH_LLVM` | `%ProgramFiles%\LLVM`, else the newest NDK under `%LOCALAPPDATA%\Android\Sdk` | the folder whose `bin` holds `clang.exe` (and `lib/clang/<version>/include`): an official LLVM release for a zip to publish |
 | `YYH_SDL3_SRC` | as above | the SDL source (for its licence file) |
 | `YYH_SCAN_NAMES` | empty | more words the scan must not find, separated by `;` (your user name, for example) |
 
