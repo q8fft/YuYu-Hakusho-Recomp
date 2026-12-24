@@ -1,0 +1,62 @@
+{
+  "about": "How a launcher or front end sets up and starts Yu Yu Hakusho Recomp without a window or a question. Named in .recomp.json (https://recomp.fyi/spec#launchers). Written for release 1.3.",
+  "name": "Yu Yu Hakusho Recomp",
+  "release": {
+    "version": "1.3",
+    "page": "https://github.com/q8fft/YuYu-Hakusho-Recomp/releases/tag/v1.3",
+    "package": "YuYu-Hakusho-1.3.zip",
+    "sha256": "07b00da534cebb9e396dc5bf1183ae7eb005a9d040e414d1174e917af94b8f8c",
+    "folder": "YuYu-Hakusho"
+  },
+  "game_copy": {
+    "what": "The player's own unmodified cartridge dump, as one .smc or .sfc file. It is never downloaded and never part of the release.",
+    "system": "SNES",
+    "region": "Japan",
+    "serial": "SHVC-YY",
+    "size": 2097152,
+    "sha1": "629090e5f085848548dd085de79952249e1fcaec",
+    "sha256": "3dd2b90f12cbdc57c8ad82f075a2afde9f5c98ab0dc212d7e2101b605968f311",
+    "header": "A 512-byte copier header (2097664 bytes in all) is accepted and ignored; the checksums are of the data without it.",
+    "given_by": "The command line of the prepare step. The program keeps its own copy in game/cartridge.sfc."
+  },
+  "bios": [],
+  "prepare": {
+    "command": ["YuYu-Hakusho.exe", "--prepare", "{game_copy}"],
+    "when": "Once after installing, and again after an update.",
+    "window": false,
+    "questions": false,
+    "progress": "Nothing is printed while it works; it takes one to three minutes.",
+    "exit_codes": {
+      "0": "ready",
+      "3": "the file is missing or is not the expected game",
+      "4": "the game's logic could not be made",
+      "5": "the program's folder cannot be written to"
+    },
+    "safe_to_repeat": true,
+    "needs_network": false
+  },
+  "start": {
+    "command": ["YuYu-Hakusho.exe"],
+    "working_folder": "any",
+    "optional_arguments": {
+      "--mode classic": "the original's pace and sprite limit; without it the game runs in Enhanced"
+    },
+    "full_screen": "F11 while playing; there is no option for it"
+  },
+  "data": {
+    "place": "The program's own folder, which must be writable. There is no option that moves all of it elsewhere.",
+    "settings": "yyh.cfg",
+    "packs": "packs",
+    "made_from_the_game_copy": "game",
+    "game_saves": "None: the game continues by passwords.",
+    "updating": "Extract the new release over the same folder. The release holds no yyh.cfg, packs or game at those places, so they stay.",
+    "private": "Never share or upload the folder game: it holds the player's copy and what was made from it."
+  },
+  "updates_itself": false,
+  "needs": {
+    "system": "Windows 10 (1903) or later",
+    "processor": "x86-64",
+    "graphics": "Whatever renderer SDL 3 chooses on the computer; no particular API is asked for",
+    "installed_software": "none"
+  }
+}

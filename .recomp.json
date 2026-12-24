@@ -1,0 +1,29 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Yu Yu Hakusho",
+  "wikidata": "Q6584467",
+  "system": "SNES",
+  "type": "recomp",
+  "original": {
+    "region": "Japan",
+    "serial": "SHVC-YY",
+    "sha1": "629090e5f085848548dd085de79952249e1fcaec"
+  },
+  "project": "Yu Yu Hakusho Recomp",
+  "status": "complete",
+  "targets": ["Windows"],
+  "toolchain": "lift816",
+  "approach": "Static recompilation of the 65816 code to C on the player's own computer, with a native engine in C over SDL3 for picture, sound and input",
+  "started": "2026-12-07",
+  "maintainers": [
+    { "name": "AthbiStudio", "link": "https://athbistudio.pages.dev" }
+  ],
+  "links": [
+    { "label": "Known issues", "url": "https://github.com/q8fft/YuYu-Hakusho-Recomp/blob/main/KNOWN_ISSUES.md" },
+    { "label": "Roadmap", "url": "https://github.com/q8fft/YuYu-Hakusho-Recomp/blob/main/ROADMAP.md" }
+  ],
+  "launchers": [
+    { "path": "launcher.json", "in": "repo" }
+  ],
+  "notes": "Windows 10 (1903) or later, 64-bit. The first start makes the game's logic from the player's own unmodified cartridge copy, once. Two modes: Enhanced (the default: no slowdown, no sprite limit) and Classic (the original's pace and limits). Content packs, and a modding studio in English and Arabic. Development by AthbiStudio has ended; KNOWN_ISSUES.md says what is proven and what is open."
+}
